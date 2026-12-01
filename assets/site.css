@@ -54,7 +54,8 @@ img{max-width:100%}
 .foods-head{background:#0B0B0D;border-bottom:4px solid #C8102E}
 .foods-head .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding-top:10px;padding-bottom:10px}
 .foods-logo{display:flex;align-items:center;gap:12px;text-decoration:none}
-.foods-logo img{height:68px;width:auto}
+.foods-logo img{height:130px;width:auto;display:block}
+@media (max-width:600px){.foods-logo img{height:100px}}
 .wordmark{font-family:Archivo,sans-serif;font-style:italic;font-weight:800;font-size:24px;color:#fff}
 .wordmark .r{color:#E2333F}
 .wordmark .f{font-size:14px;letter-spacing:.2em;color:#9FB0E8}
