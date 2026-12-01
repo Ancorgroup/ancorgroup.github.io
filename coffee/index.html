@@ -7,7 +7,7 @@
 <title>Beker en Boontjie · Koffie in Afrikaans</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Zilla+Slab:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/site.css?v=9">
+<link rel="stylesheet" href="../assets/site.css?v=12">
 <link rel="icon" href="../assets/beker-en-boontjie-logo.jpg">
 </head>
 <body class="coffee">
@@ -37,7 +37,7 @@
     <p class="eyebrow" style="color:#C99A5B">Koffie in Afrikaans</p>
     <h1>Good beans, your way.</h1>
     <p style="margin:0;font-size:18px;color:#E5D6C3">Every coffee comes as whole beans or ground for filter. Pick your bean, pick your grind, and we'll deliver.</p>
-    <a class="btn btn-brown" href="#shop" style="align-self:flex-start;margin-top:6px">Shop coffee</a>
+    <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:6px"><a class="btn btn-brown" href="#shop">Shop coffee</a><a class="btn btn-outline" href="#mugs">See the mugs</a></div>
   </div>
   <div class="cof-note">
     <strong style="font-size:18px">Beans or filter?</strong>
@@ -50,6 +50,21 @@
   <nav class="cats" aria-label="Roast" id="cats"></nav>
   <div class="grid products" id="products" style="grid-template-columns:repeat(auto-fill,minmax(260px,1fr))"></div>
 </main>
+
+<section id="mugs" class="wrap mug-sec" aria-labelledby="mugs-h">
+  <div class="mug-pic"><img id="mugImg" src="../assets/bb-mug-black.jpg" alt="Beker en Boontjie logo mug in matte black"></div>
+  <div class="mug-info">
+    <p class="eyebrow" style="color:#6B3F22;margin:0">'n Beker vir jou boontjies</p>
+    <h2 id="mugs-h">The Beker en Boontjie mug</h2>
+    <p class="notes" style="font-size:16px;margin:0">Our logo mug in a soft matte finish, in nine colours. Pick yours.</p>
+    <div class="swatches" role="radiogroup" aria-label="Mug colour" id="swatches"></div>
+    <p style="margin:0;font-size:15px"><b>Colour:</b> <span id="mugName">Matte black</span></p>
+    <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+      <span style="font-weight:700;font-size:22px;color:#6B3F22">[R PRICE]</span>
+      <button type="button" id="mugAdd" class="btn btn-dark">Add mug to cart</button>
+    </div>
+  </div>
+</section>
 
 <footer class="cof-foot"><div class="wrap">
   <span>Beker en Boontjie · part of AnCor Group</span>
@@ -123,6 +138,26 @@ function drawProducts(){
 
 document.getElementById('q').addEventListener('input', drawProducts);
 drawCats(); drawProducts(); showCount();
+
+// Mugs: matte colours. Photos are in assets/bb-mug-<key>.jpg
+var MUGS=[['black','Matte black','#1E1E1F'],['charcoal','Matte charcoal','#5C5E62'],['stone','Matte stone','#C4BCAE'],['sage','Matte sage','#92A38A'],['olive','Matte olive','#6C7046'],['navy','Matte navy','#2A3A60'],['terracotta','Matte terracotta','#B25E42'],['mustard','Matte mustard','#CC9E34'],['blush','Matte blush','#D6AAA0']];
+var mugPick=MUGS[0];
+function drawSwatches(){
+  var box=document.getElementById('swatches'); box.textContent='';
+  MUGS.forEach(function(m){
+    var b=el('button','swatch'+(m===mugPick?' on':'')); b.type='button'; b.style.background=m[2];
+    b.setAttribute('role','radio'); b.setAttribute('aria-checked',m===mugPick); b.setAttribute('aria-label',m[1]); b.title=m[1];
+    b.onclick=function(){ mugPick=m; var img=document.getElementById('mugImg'); img.src='../assets/bb-mug-'+m[0]+'.jpg'; img.alt='Beker en Boontjie logo mug in '+m[1].toLowerCase(); document.getElementById('mugName').textContent=m[1]; drawSwatches(); };
+    box.appendChild(b);
+  });
+}
+MUGS.forEach(function(m){ var i=new Image(); i.src='../assets/bb-mug-'+m[0]+'.jpg'; });
+document.getElementById('mugAdd').onclick=function(){
+  var cart=getCart(); var id='mug|'+mugPick[0]; var hit=cart.filter(function(i){return i.id===id;})[0];
+  if(hit) hit.qty++; else cart.push({id:id,name:'Beker en Boontjie mug',form:mugPick[1],size:'Logo mug',qty:1});
+  setCart(cart); var b=this; b.textContent='Added \u2713'; setTimeout(function(){ b.textContent='Add mug to cart'; },1200);
+};
+drawSwatches();
 </script>
 </body>
 </html>
