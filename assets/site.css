@@ -12,7 +12,7 @@ img{max-width:100%}
 .hub{background:#F6F4EF;color:#16181D}
 .hub h1,.hub h2,.hub h3{font-family:'Space Grotesk',sans-serif}
 .hub-top{background:#16181D;color:#F6F4EF}
-.hub-nav{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding-top:20px;padding-bottom:20px}
+.hub-nav{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding-top:14px;padding-bottom:14px}
 .hub-brand{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:24px;letter-spacing:.04em}
 .hub-nav nav{display:flex;flex-wrap:wrap;gap:24px}
 .hub-nav nav a{color:#F6F4EF;text-decoration:none;font-weight:500}
