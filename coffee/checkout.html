@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Beker en Boontjie · Checkout</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Zilla+Slab:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css?v=8">
+<link rel="icon" href="../assets/beker-en-boontjie-logo.jpg">
+</head>
+<body class="coffee">
+<div class="preview-bar">Design preview: no real payments are taken</div>
+
+<header class="cof-head"><div class="wrap">
+  <a class="cof-logo" href="./"><img src="../assets/beker-en-boontjie-logo.jpg" alt="Beker en Boontjie"></a>
+  <a href="./" style="color:#6B3F22;font-size:15px;font-weight:600">← Continue shopping</a>
+</div></header>
+
+<main class="wrap checkout">
+  <div class="main">
+    <h1 style="margin:0;font-size:34px">Checkout</h1>
+
+    <section class="card">
+      <h2>1. Delivery details</h2>
+      <div class="fields">
+        <label class="field">Full name<input type="text" autocomplete="name"></label>
+        <label class="field">Phone number<input type="tel" autocomplete="tel"></label>
+        <label class="field">Email<input type="email" autocomplete="email"></label>
+        <label class="field">Suburb<input type="text"></label>
+      </div>
+      <label class="field">Street address<input type="text" autocomplete="street-address"></label>
+    </section>
+
+    <section class="card" aria-label="Payment method">
+      <h2>2. How would you like to pay?</h2>
+      <button type="button" class="pay on" data-cta="Pay now">
+        <span class="dot"></span>
+        <span><strong>Card payment (Yoco / PayFast)</strong><span class="d">Pay securely online with Visa, Mastercard, Apple Pay or Google Pay.</span></span>
+      </button>
+      <button type="button" class="pay" data-cta="Place order &amp; get bank details">
+        <span class="dot"></span>
+        <span><strong>EFT / bank transfer</strong><span class="d">We send you our bank details. Your order is packed once payment reflects.</span></span>
+      </button>
+      <button type="button" class="pay" data-cta="Place order">
+        <span class="dot"></span>
+        <span><strong>Pay on delivery</strong><span class="d">Pay the driver by card or cash when your order arrives.</span></span>
+      </button>
+    </section>
+  </div>
+
+  <aside class="card summary">
+    <h2>Your order</h2>
+    <div id="lines" style="display:flex;flex-direction:column;gap:12px"></div>
+    <div class="rule"></div>
+    <div class="line muted"><span>Delivery</span><span>[R FEE]</span></div>
+    <div class="line total"><span>Total</span><span>[R TOTAL]</span></div>
+    <button type="button" id="cta" class="btn btn-brown" style="min-height:52px;margin-top:6px">Pay now</button>
+    <p class="small">Orders placed before [CUT-OFF TIME] are delivered [DELIVERY DAY].</p>
+  </aside>
+</main>
+
+<script>
+var KEY='bebCart';
+function getCart(){ try { return JSON.parse(sessionStorage.getItem(KEY) || '[]'); } catch (e) { return []; } }
+function setCart(c){ try { sessionStorage.setItem(KEY, JSON.stringify(c)); } catch (e) {} draw(); }
+function draw(){
+  var box=document.getElementById('lines'); box.textContent='';
+  var cart=getCart();
+  if(!cart.length){ var p=document.createElement('p'); p.className='cart-empty'; p.textContent='Your cart is empty. Add some coffee first.'; box.appendChild(p); return; }
+  cart.forEach(function(i,idx){
+    var row=document.createElement('div'); row.className='line';
+    var left=document.createElement('span');
+    left.textContent=i.qty+' × '+i.name+' · '+i.form+' · '+i.size;
+    var rm=document.createElement('button'); rm.className='rm'; rm.type='button'; rm.textContent='Remove';
+    rm.onclick=function(){ var c=getCart(); c.splice(idx,1); setCart(c); };
+    left.appendChild(rm);
+    var right=document.createElement('span'); right.textContent='[R PRICE]';
+    row.appendChild(left); row.appendChild(right); box.appendChild(row);
+  });
+}
+draw();
+var options=document.querySelectorAll('.pay');
+options.forEach(function(b){ b.addEventListener('click',function(){ options.forEach(function(o){o.classList.remove('on');}); b.classList.add('on'); document.getElementById('cta').textContent=b.getAttribute('data-cta'); }); });
+document.getElementById('cta').addEventListener('click',function(){ this.textContent='Preview only: no order placed'; });
+</script>
+</body>
+</html>

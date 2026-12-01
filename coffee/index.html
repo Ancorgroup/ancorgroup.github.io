@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Beker en Boontjie · Koffie in Afrikaans</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Zilla+Slab:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css?v=8">
+<link rel="icon" href="../assets/beker-en-boontjie-logo.jpg">
+</head>
+<body class="coffee">
+<div class="preview-bar">Design preview: not a live shop yet</div>
+
+<div class="cof-strip"><div class="wrap">
+  <a href="../">← All AnCor Group stores</a>
+  <span>Delivery to [YOUR AREAS] · Card or EFT</span>
+</div></div>
+
+<header class="cof-head"><div class="wrap">
+  <a class="cof-logo" href="./"><img src="../assets/beker-en-boontjie-logo.jpg" alt="Beker en Boontjie"></a>
+  <div class="head-tools">
+    <label class="search" style="border:1.5px solid #D9C7B2">
+      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6E5A48" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Search coffee…" aria-label="Search coffee">
+    </label>
+    <a class="btn btn-brown" href="checkout.html" style="min-height:46px;padding:0 18px">
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 12.4a2 2 0 0 0 2 1.6h8.6a2 2 0 0 0 2-1.6L22 7H6"/></svg>
+      Cart (<span id="count">0</span>)
+    </a>
+  </div>
+</div></header>
+
+<section class="cof-hero"><div class="wrap">
+  <div class="text">
+    <p class="eyebrow" style="color:#C99A5B">Koffie in Afrikaans</p>
+    <h1>Good beans, your way.</h1>
+    <p style="margin:0;font-size:18px;color:#E5D6C3">Every coffee comes as whole beans or ground for filter. Pick your bean, pick your grind, and we'll deliver.</p>
+    <a class="btn btn-brown" href="#shop" style="align-self:flex-start;margin-top:6px">Shop coffee</a>
+  </div>
+  <div class="cof-note">
+    <strong style="font-size:18px">Beans or filter?</strong>
+    <span style="color:#E5D6C3;font-size:15px"><b>Whole beans</b>: grind fresh at home for the best flavour.</span>
+    <span style="color:#E5D6C3;font-size:15px"><b>Filter grind</b>: ready for a filter machine, pour-over or plunger.</span>
+  </div>
+</div></section>
+
+<main id="shop" class="wrap" style="padding-top:48px">
+  <nav class="cats" aria-label="Roast" id="cats"></nav>
+  <div class="grid products" id="products" style="grid-template-columns:repeat(auto-fill,minmax(260px,1fr))"></div>
+</main>
+
+<footer class="cof-foot"><div class="wrap">
+  <span>Beker en Boontjie · part of AnCor Group</span>
+  <span>Card payments by Yoco / PayFast · EFT accepted</span>
+</div></footer>
+
+<script>
+// Coffee list: edit names, roasts and tasting notes here. Prices are placeholders until confirmed.
+var COFFEES = [
+  {name:'[Bean 1] e.g. House Blend', roast:'Medium', notes:'[Tasting notes]'},
+  {name:'[Bean 2] e.g. Colombia', roast:'Medium', notes:'[Tasting notes]'},
+  {name:'[Bean 3] e.g. Ethiopia', roast:'Light', notes:'[Tasting notes]'},
+  {name:'[Bean 4] e.g. Brazil', roast:'Dark', notes:'[Tasting notes]'},
+  {name:'[Bean 5] e.g. Espresso Blend', roast:'Dark', notes:'[Tasting notes]'},
+  {name:'[Bean 6] e.g. Decaf', roast:'Medium', notes:'[Tasting notes]'}
+];
+var SIZES = ['250 g','500 g','1 kg'];
+var ROASTS = ['All','Light','Medium','Dark'];
+var KEY = 'bebCart';
+var current = 'All';
+
+function getCart(){ try { return JSON.parse(sessionStorage.getItem(KEY) || '[]'); } catch (e) { return []; } }
+function setCart(c){ try { sessionStorage.setItem(KEY, JSON.stringify(c)); } catch (e) {} showCount(); }
+function showCount(){ document.getElementById('count').textContent = getCart().reduce(function(n,i){return n+i.qty;},0); }
+function el(tag, cls, text){ var n=document.createElement(tag); if(cls) n.className=cls; if(text!=null) n.textContent=text; return n; }
+
+function drawCats(){
+  var box=document.getElementById('cats'); box.textContent='';
+  ROASTS.forEach(function(r){
+    var b=el('button','cof-cat'+(r===current?' on':''), r==='All'?'All coffee':r+' roast'); b.type='button';
+    b.onclick=function(){ current=r; drawCats(); drawProducts(); };
+    box.appendChild(b);
+  });
+}
+
+function drawProducts(){
+  var q=document.getElementById('q').value.trim().toLowerCase();
+  var box=document.getElementById('products'); box.textContent='';
+  COFFEES.filter(function(c){ return (current==='All'||c.roast===current) && (!q || c.name.toLowerCase().indexOf(q)>-1); })
+  .forEach(function(c){
+    var form='Whole beans';
+    var card=el('article','bean');
+    var ph=el('div','ph','[Bag photo]'); ph.appendChild(el('span','roast',c.roast+' roast'));
+    var body=el('div','body');
+    body.appendChild(el('h3',null,c.name));
+    body.appendChild(el('p','notes',c.notes));
+    var seg=el('div','seg'); seg.setAttribute('role','group'); seg.setAttribute('aria-label','Beans or filter');
+    ['Whole beans','Filter grind'].forEach(function(f){
+      var b=el('button',f===form?'on':'',f); b.type='button'; b.setAttribute('aria-pressed', f===form);
+      b.onclick=function(){ form=f; Array.prototype.forEach.call(seg.children,function(x){ x.className = x===b?'on':''; x.setAttribute('aria-pressed', x===b); }); };
+      seg.appendChild(b);
+    });
+    body.appendChild(seg);
+    var sel=el('select'); sel.setAttribute('aria-label','Bag size');
+    SIZES.forEach(function(s){ var o=el('option',null,s); o.value=s; sel.appendChild(o); });
+    body.appendChild(sel);
+    var row=el('div','row');
+    row.appendChild(el('span','price','[R PRICE]'));
+    var add=el('button','btn btn-dark','Add to cart'); add.type='button'; add.style.minHeight='44px'; add.style.padding='0 16px'; add.style.fontSize='14px';
+    add.onclick=function(){
+      var cart=getCart(); var id=c.name+'|'+form+'|'+sel.value;
+      var hit=cart.filter(function(i){return i.id===id;})[0];
+      if(hit) hit.qty++; else cart.push({id:id,name:c.name,form:form,size:sel.value,qty:1});
+      setCart(cart);
+      add.textContent='Added ✓'; setTimeout(function(){ add.textContent='Add to cart'; },1200);
+    };
+    row.appendChild(add); body.appendChild(row);
+    card.appendChild(ph); card.appendChild(body); box.appendChild(card);
+  });
+}
+
+document.getElementById('q').addEventListener('input', drawProducts);
+drawCats(); drawProducts(); showCount();
+</script>
+</body>
+</html>

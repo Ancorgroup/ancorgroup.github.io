@@ -104,3 +104,43 @@ img{max-width:100%}
 .total{font-size:20px;font-weight:700}
 .rule{height:1px;background:#E4E6EE}
 .small{font-size:13px;color:#5B6078;margin:0}
+
+/* ---------- Beker en Boontjie coffee store ---------- */
+.coffee{background:#F7F2EA;color:#2B1A10}
+.coffee h1,.coffee h2,.coffee h3{font-family:'Zilla Slab',Georgia,serif}
+.cof-strip{background:#2B1A10;color:#E5D6C3;font-size:13px}
+.cof-strip .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;padding-top:8px;padding-bottom:8px}
+.cof-strip a{color:#F7F2EA;text-decoration:none}
+.cof-head{background:#F0E8DD;border-bottom:4px solid #6B3F22}
+.cof-head .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding-top:6px;padding-bottom:6px}
+.cof-logo img{height:120px;width:auto;display:block}
+@media (max-width:600px){.cof-logo img{height:92px}}
+.btn-brown{background:#6B3F22;color:#fff}
+.btn-dark{background:#2B1A10;color:#fff}
+.cof-hero{background:#2B1A10;color:#F7F2EA}
+.cof-hero .wrap{display:flex;flex-wrap:wrap;gap:32px;align-items:center;justify-content:space-between;padding-top:56px;padding-bottom:56px}
+.cof-hero .text{flex:1 1 440px;display:flex;flex-direction:column;gap:16px}
+.cof-hero h1{margin:0;font-size:clamp(36px,5vw,56px);line-height:1.08}
+.cof-note{flex:0 1 340px;background:rgba(247,242,234,.08);border:1px solid rgba(247,242,234,.18);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:10px}
+.cof-cat{height:44px;padding:0 20px;border-radius:999px;font-family:inherit;font-size:15px;font-weight:600;cursor:pointer;background:#fff;color:#6B3F22;border:1.5px solid #D9C7B2}
+.cof-cat.on{background:#6B3F22;color:#fff;border-color:#6B3F22}
+.bean{background:#fff;border-radius:14px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 3px rgba(43,26,16,.12)}
+.bean .ph{height:160px;background:#EDE2D3;display:flex;align-items:center;justify-content:center;color:#8A6E55;font-size:14px;position:relative}
+.bean .roast{position:absolute;top:12px;left:12px;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:#2B1A10;color:#F0E8DD}
+.bean .body{padding:18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.bean h3{margin:0;font-size:21px}
+.bean .notes{font-size:14px;color:#6E5A48;margin:0}
+.seg{display:flex;border:1.5px solid #D9C7B2;border-radius:10px;overflow:hidden}
+.seg button{flex:1;min-height:42px;border:0;background:#fff;color:#6B3F22;font-family:inherit;font-weight:600;font-size:14px;cursor:pointer}
+.seg button.on{background:#6B3F22;color:#fff}
+.bean select{height:42px;border:1.5px solid #D9C7B2;border-radius:10px;padding:0 10px;font-family:inherit;font-size:14px;background:#fff;color:#2B1A10}
+.bean .row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:6px}
+.bean .price{font-weight:700;font-size:18px;color:#6B3F22}
+.cof-foot{background:#2B1A10;color:#E5D6C3;font-size:14px}
+.cof-foot .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;padding-top:28px;padding-bottom:28px}
+.coffee .pay.on{background:#F7F2EA;border-color:#6B3F22}
+.coffee .pay .dot{border-color:#6B3F22}
+.coffee .pay.on .dot{background:#6B3F22}
+.coffee .field input{border-color:#D9C7B2}
+.cart-empty{color:#6E5A48;font-size:15px;margin:0}
+.rm{background:none;border:0;color:#A0522D;cursor:pointer;font-size:13px;padding:0 0 0 8px;font-family:inherit;text-decoration:underline}
