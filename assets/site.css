@@ -51,7 +51,7 @@ img{max-width:100%}
 .foods-strip{background:#16181D;color:#C9C6BE;font-size:13px}
 .foods-strip .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;padding-top:8px;padding-bottom:8px}
 .foods-strip a{color:#F6F4EF;text-decoration:none}
-.foods-head{background:#0B0B0D;border-bottom:4px solid #C8102E}
+.foods-head{background:#000000;border-bottom:4px solid #C8102E}
 .foods-head .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding-top:10px;padding-bottom:10px}
 .foods-logo{display:flex;align-items:center;gap:12px;text-decoration:none}
 .foods-logo img{height:130px;width:auto;display:block}
