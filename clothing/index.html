@@ -7,7 +7,7 @@
 <title>MalBoer Clothing · Big sizes, proper fit</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Bungee&family=Inter:wght@400;500;600;700&family=Lilita+One&family=Oswald:wght@500;600&family=Permanent+Marker&family=Rubik+Dirt&family=Rye&family=Shrikhand&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/site.css?v=11">
+<link rel="stylesheet" href="../assets/site.css?v=13">
 <link rel="icon" href="../assets/malboer-clothing-logo.jpg">
 </head>
 <body class="mb">
@@ -36,6 +36,7 @@
     <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:6px">
       <a class="btn btn-rust" href="#shop" data-jump="Shirts">Shop shirts</a>
       <a class="btn btn-outline" href="#shop" data-jump="Vellies">Shop vellies</a>
+      <a class="btn btn-outline" href="#designer">Design your own</a>
     </div>
   </div>
   <div class="mb-facts">
@@ -49,6 +50,39 @@
   <nav class="cats" aria-label="Category" id="cats"></nav>
   <div class="grid products" id="products" style="grid-template-columns:repeat(auto-fill,minmax(270px,1fr))"></div>
 </main>
+
+<section id="designer" class="wrap d3" aria-labelledby="d3h">
+  <div class="d3-head">
+    <p class="eyebrow label" style="color:#B4532A;margin:0">Ontwerp jou eie hemp</p>
+    <h2 id="d3h">Design your own MalBoer shirt</h2>
+    <p class="sub" style="font-size:16px;margin:0">Drag the shirt to turn it all the way around. Pick a colour, type your own words and choose a font. The MalBoer logo goes on the back of the neck.</p>
+  </div>
+  <div class="d3-grid">
+    <div class="d3-view">
+      <div id="d3Stage" class="d3-stage"></div>
+      <div class="d3-tools">
+        <button type="button" id="d3Front" class="d3-btn">Front</button>
+        <button type="button" id="d3Back" class="d3-btn">Back</button>
+        <button type="button" id="d3Spin" class="d3-btn" aria-pressed="true">Stop spinning</button>
+      </div>
+    </div>
+    <div class="d3-form">
+      <label class="field" for="d3Text">Your words
+        <textarea id="d3Text" maxlength="60" rows="3" placeholder="Jou woorde hier">Lekker groot, lekker gemaak</textarea>
+      </label>
+      <label class="field" for="d3Font">Font<select id="d3Font"></select></label>
+      <div class="field"><span>Shirt colour: <b id="d3ColName" style="font-weight:600">Bright yellow</b></span>
+        <div class="swatches" role="radiogroup" aria-label="Shirt colour" id="d3Swatches"></div>
+      </div>
+      <label class="field" for="d3Size">Size<select id="d3Size"><option>XL</option><option>XXL</option><option>XXXL</option></select></label>
+      <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:4px">
+        <span class="price" style="font-weight:700;font-size:22px;color:#B4532A">[R PRICE]</span>
+        <button type="button" id="d3Add" class="btn btn-ink">Add my shirt to cart</button>
+      </div>
+      <p class="small">Up to 60 characters. We check every custom shirt before printing.</p>
+    </div>
+  </div>
+</section>
 
 <footer class="mb-foot"><div class="wrap">
   <span>MalBoer Clothing · Suid-Afrika · part of AnCor Group</span>
@@ -167,5 +201,7 @@ function drawProducts(){
 document.querySelectorAll('[data-jump]').forEach(function(a){ a.addEventListener('click',function(){ current=a.getAttribute('data-jump'); drawCats(); drawProducts(); }); });
 drawCats(); drawProducts(); showCount();
 </script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module" src="shirt3d.js?v=4"></script>
 </body>
 </html>
