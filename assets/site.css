@@ -144,3 +144,47 @@ img{max-width:100%}
 .coffee .field input{border-color:#D9C7B2}
 .cart-empty{color:#6E5A48;font-size:15px;margin:0}
 .rm{background:none;border:0;color:#A0522D;cursor:pointer;font-size:13px;padding:0 0 0 8px;font-family:inherit;text-decoration:underline}
+
+/* ---------- MalBoer Clothing store ---------- */
+.mb{background:#F4EFE6;color:#1F1B18}
+.mb h1,.mb h2,.mb h3{font-family:'Alfa Slab One',Georgia,serif;font-weight:400}
+.mb .label{font-family:Oswald,Inter,sans-serif;letter-spacing:.18em;text-transform:uppercase}
+.mb-strip{background:#1F1B18;color:#E6DDCC;font-size:13px}
+.mb-strip .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;padding-top:8px;padding-bottom:8px}
+.mb-strip a{color:#F4EFE6;text-decoration:none}
+.mb-head{background:#ECE5D7;border-bottom:4px solid #B4532A}
+.mb-head .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding-top:6px;padding-bottom:6px}
+.mb-logo img{height:130px;width:auto;display:block}
+@media (max-width:600px){.mb-logo img{height:100px}}
+.btn-rust{background:#B4532A;color:#fff}
+.btn-ink{background:#1F1B18;color:#fff}
+.mb-hero{background:#1F1B18;color:#F4EFE6}
+.mb-hero .wrap{display:flex;flex-wrap:wrap;gap:32px;align-items:center;justify-content:space-between;padding-top:56px;padding-bottom:56px}
+.mb-hero .text{flex:1 1 440px;display:flex;flex-direction:column;gap:16px}
+.mb-hero h1{margin:0;font-size:clamp(34px,5vw,54px);line-height:1.1}
+.mb-facts{flex:0 1 360px;display:flex;flex-direction:column;gap:12px}
+.mb-fact{background:rgba(244,239,230,.07);border:1px solid rgba(244,239,230,.16);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:4px}
+.mb-fact strong{font-size:16px}
+.mb-fact span{font-size:14px;color:#D8CDBA}
+.mb-cat{height:44px;padding:0 20px;border-radius:999px;font-family:inherit;font-size:15px;font-weight:600;cursor:pointer;background:#fff;color:#1F1B18;border:1.5px solid #D6CBB8}
+.mb-cat.on{background:#1F1B18;color:#fff;border-color:#1F1B18}
+.item{background:#fff;border-radius:14px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 3px rgba(31,27,24,.12)}
+.item .pic{height:240px;background:#ECE5D7;display:flex;align-items:center;justify-content:center;position:relative}
+.item .pic .tag{position:absolute;top:12px;left:12px;background:#1F1B18;color:#F4EFE6}
+.tee{position:relative;width:200px;height:200px}
+.tee svg{position:absolute;inset:0}
+.tee .line{position:absolute;left:50px;right:50px;top:78px;bottom:40px;display:flex;align-items:center;justify-content:center;text-align:center;font-family:'Alfa Slab One',serif;font-size:12px;line-height:1.2}
+.item .body{padding:18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.item h3{margin:0;font-size:19px}
+.item .sub{font-size:14px;color:#6B6157;margin:0}
+.opts{display:flex;gap:10px;flex-wrap:wrap}
+.opts label{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:600;color:#6B6157;flex:1 1 110px}
+.opts select{height:42px;border:1.5px solid #D6CBB8;border-radius:10px;padding:0 10px;font-family:inherit;font-size:14px;background:#fff;color:#1F1B18}
+.item .row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:6px}
+.item .price{font-weight:700;font-size:18px;color:#B4532A}
+.mb-foot{background:#1F1B18;color:#E6DDCC;font-size:14px}
+.mb-foot .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;padding-top:28px;padding-bottom:28px}
+.mb .pay.on{background:#F4EFE6;border-color:#1F1B18}
+.mb .pay .dot{border-color:#1F1B18}
+.mb .pay.on .dot{background:#1F1B18}
+.mb .field input{border-color:#D6CBB8}

@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>MalBoer Clothing · Big sizes, proper fit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css?v=9">
+<link rel="icon" href="../assets/malboer-clothing-logo.jpg">
+</head>
+<body class="mb">
+<div class="preview-bar">Design preview: not a live shop yet</div>
+
+<div class="mb-strip"><div class="wrap">
+  <a href="../">← All AnCor Group stores</a>
+  <span>Delivery to [YOUR AREAS] · Card or EFT</span>
+</div></div>
+
+<header class="mb-head"><div class="wrap">
+  <a class="mb-logo" href="./"><img src="../assets/malboer-clothing-logo.jpg" alt="MalBoer Clothing"></a>
+  <div class="head-tools">
+    <a class="btn btn-ink" href="checkout.html" style="min-height:46px;padding:0 18px">
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 12.4a2 2 0 0 0 2 1.6h8.6a2 2 0 0 0 2-1.6L22 7H6"/></svg>
+      Cart (<span id="count">0</span>)
+    </a>
+  </div>
+</div></header>
+
+<section class="mb-hero"><div class="wrap">
+  <div class="text">
+    <p class="eyebrow label" style="color:#E08A5E">Groot mense, groot style</p>
+    <h1>Big sizes that actually fit.</h1>
+    <p style="margin:0;font-size:18px;color:#D8CDBA">Vellies in the sizes the shops never have, and XL to XXXL shirts with a proper Afrikaans laugh on the front.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:6px">
+      <a class="btn btn-rust" href="#shop" data-jump="Shirts">Shop shirts</a>
+      <a class="btn btn-outline" href="#shop" data-jump="Vellies">Shop vellies</a>
+    </div>
+  </div>
+  <div class="mb-facts">
+    <div class="mb-fact"><strong>Vellies in big sizes</strong><span>Sizes UK 11 to UK 15, with the MalBoer logo pressed into the leather on the side.</span></div>
+    <div class="mb-fact"><strong>Shirts XL, XXL and XXXL</strong><span>A different Afrikaans one-liner on every design.</span></div>
+    <div class="mb-fact"><strong>Logo on the back</strong><span>The MalBoer logo is printed at the back of the neck, in the middle.</span></div>
+  </div>
+</div></section>
+
+<main id="shop" class="wrap" style="padding-top:48px">
+  <nav class="cats" aria-label="Category" id="cats"></nav>
+  <div class="grid products" id="products" style="grid-template-columns:repeat(auto-fill,minmax(270px,1fr))"></div>
+</main>
+
+<footer class="mb-foot"><div class="wrap">
+  <span>MalBoer Clothing · Suid-Afrika · part of AnCor Group</span>
+  <span>Card payments by Yoco / PayFast · EFT accepted</span>
+</div></footer>
+
+<script>
+// Shirt lines and vellie styles: edit here. Prices, sizes and colours marked [ ] still need confirming.
+var SHIRT_COLOURS = {'Black':'#1F1B18','Khaki':'#B8A07A','Olive':'#5B5E3A'};
+var SHIRTS = [
+  'Ek is nie vet nie, ek is net maklik om raak te sien.',
+  'Dis nie ’n boep nie, dis ’n braai-tenk.',
+  'Boer maak ’n plan.',
+  'Koffie eers, dan praat ons.',
+  'Stadig oor die klippe.',
+  'Groot hart, groter hemp.'
+];
+var VELLIE_COLOURS = {'Bruin (brown)':'#7A4A2A','Swart (black)':'#2A2420'};
+var VELLIES = ['Classic vellie','Vellie with crepe sole'];
+var VELLIE_SIZES = ['UK 11','UK 12','UK 13','UK 14','UK 15'];
+var KEY = 'mbCart';
+var current = 'All';
+var NS = 'http://www.w3.org/2000/svg';
+
+function getCart(){ try { return JSON.parse(sessionStorage.getItem(KEY)||'[]'); } catch(e){ return []; } }
+function setCart(c){ try { sessionStorage.setItem(KEY, JSON.stringify(c)); } catch(e){} showCount(); }
+function showCount(){ document.getElementById('count').textContent = getCart().reduce(function(n,i){return n+i.qty;},0); }
+function el(tag, cls, text){ var n=document.createElement(tag); if(cls) n.className=cls; if(text!=null) n.textContent=text; return n; }
+function svgEl(tag, attrs){ var n=document.createElementNS(NS,tag); for(var k in attrs) n.setAttribute(k,attrs[k]); return n; }
+function isLight(hex){ var n=parseInt(hex.slice(1),16); return ((n>>16)*0.3+((n>>8)&255)*0.59+(n&255)*0.11)>150; }
+
+function teePic(line, colour){
+  var box=el('div','tee');
+  var s=svgEl('svg',{viewBox:'0 0 200 200',width:'200',height:'200','aria-hidden':'true'});
+  var body=svgEl('path',{d:'M70 22 L40 34 L10 70 L36 88 L50 74 L50 186 L150 186 L150 74 L164 88 L190 70 L160 34 L130 22 C122 36 78 36 70 22 Z',fill:colour,stroke:'#1F1B18','stroke-width':'2','stroke-linejoin':'round'});
+  s.appendChild(body);
+  box.appendChild(s);
+  var t=el('div','line',line); t.style.color=isLight(colour)?'#1F1B18':'#F4EFE6';
+  box.appendChild(t);
+  box.setColour=function(c){ body.setAttribute('fill',c); t.style.color=isLight(c)?'#1F1B18':'#F4EFE6'; };
+  return box;
+}
+
+function velliePic(colour){
+  var s=svgEl('svg',{viewBox:'0 0 240 160',width:'240',height:'160','aria-hidden':'true'});
+  var upper=svgEl('path',{d:'M38 112 L44 46 C46 36 54 32 64 32 L100 32 C110 32 114 40 116 50 L122 78 C150 80 186 86 206 100 C214 106 214 114 206 116 L38 116 Z',fill:colour,stroke:'#1F1B18','stroke-width':'2','stroke-linejoin':'round'});
+  var sole=svgEl('path',{d:'M32 116 L212 116 C214 124 210 130 200 130 L36 130 C30 130 28 124 32 116 Z',fill:'#D9C9A8',stroke:'#1F1B18','stroke-width':'2'});
+  var lace=svgEl('path',{d:'M104 50 L128 64 M108 60 L132 72',stroke:'#1F1B18','stroke-width':'2','stroke-linecap':'round',fill:'none'});
+  var stitch=svgEl('path',{d:'M46 104 L200 104',stroke:'rgba(255,255,255,.35)','stroke-width':'1.5','stroke-dasharray':'4 4',fill:'none'});
+  var mark=svgEl('circle',{cx:'70',cy:'80',r:'15',fill:'none',stroke:'rgba(0,0,0,.45)','stroke-width':'2.5'});
+  var mark2=svgEl('circle',{cx:'70',cy:'80',r:'15',fill:'none',stroke:'rgba(255,255,255,.25)','stroke-width':'1',transform:'translate(1 1)'});
+  var mbTxt=svgEl('text',{x:'70',y:'85',fill:'rgba(0,0,0,.5)','font-family':'Alfa Slab One, serif','font-size':'12','text-anchor':'middle'}); mbTxt.textContent='MB';
+  [upper,sole,lace,stitch,mark,mark2,mbTxt].forEach(function(n){ s.appendChild(n); });
+  s.setColour=function(c){ upper.setAttribute('fill',c); };
+  return s;
+}
+
+function selectBox(labelText, options){
+  var lab=el('label',null,labelText); var sel=el('select');
+  options.forEach(function(o){ var op=el('option',null,o); op.value=o; sel.appendChild(op); });
+  lab.appendChild(sel); return {label:lab, select:sel};
+}
+
+function addButton(getItem){
+  var add=el('button','btn btn-ink','Add to cart'); add.type='button'; add.style.minHeight='44px'; add.style.padding='0 16px'; add.style.fontSize='14px';
+  add.onclick=function(){
+    var it=getItem(); var cart=getCart(); var hit=cart.filter(function(i){return i.id===it.id;})[0];
+    if(hit) hit.qty++; else { it.qty=1; cart.push(it); }
+    setCart(cart); add.textContent='Added ✓'; setTimeout(function(){ add.textContent='Add to cart'; },1200);
+  };
+  return add;
+}
+
+function shirtCard(line, i){
+  var card=el('article','item');
+  var pic=el('div','pic'); var first=Object.keys(SHIRT_COLOURS)[0];
+  var tee=teePic(line, SHIRT_COLOURS[first]); pic.appendChild(tee);
+  var tag=el('span','pill tag','Shirt'); pic.appendChild(tag);
+  var body=el('div','body');
+  body.appendChild(el('h3',null,'“'+line+'”'));
+  body.appendChild(el('p','sub','MalBoer logo printed at the back of the neck.'));
+  var opts=el('div','opts');
+  var size=selectBox('Size',['XL','XXL','XXXL']); var col=selectBox('Colour',Object.keys(SHIRT_COLOURS));
+  col.select.onchange=function(){ tee.setColour(SHIRT_COLOURS[col.select.value]); };
+  opts.appendChild(size.label); opts.appendChild(col.label); body.appendChild(opts);
+  var row=el('div','row'); row.appendChild(el('span','price','[R PRICE]'));
+  row.appendChild(addButton(function(){ return {id:'shirt|'+i+'|'+size.select.value+'|'+col.select.value, name:'Shirt: '+line, detail:size.select.value+' · '+col.select.value}; }));
+  body.appendChild(row); card.appendChild(pic); card.appendChild(body); return card;
+}
+
+function vellieCard(name, i){
+  var card=el('article','item');
+  var pic=el('div','pic'); var first=Object.keys(VELLIE_COLOURS)[0];
+  var v=velliePic(VELLIE_COLOURS[first]); pic.appendChild(v);
+  pic.appendChild(el('span','pill tag','Vellies'));
+  var body=el('div','body');
+  body.appendChild(el('h3',null,name));
+  body.appendChild(el('p','sub','Leather vellies with the MalBoer logo pressed into the side. Made for big feet.'));
+  var opts=el('div','opts');
+  var size=selectBox('Size',VELLIE_SIZES); var col=selectBox('Colour',Object.keys(VELLIE_COLOURS));
+  col.select.onchange=function(){ v.setColour(VELLIE_COLOURS[col.select.value]); };
+  opts.appendChild(size.label); opts.appendChild(col.label); body.appendChild(opts);
+  var row=el('div','row'); row.appendChild(el('span','price','[R PRICE]'));
+  row.appendChild(addButton(function(){ return {id:'vellie|'+i+'|'+size.select.value+'|'+col.select.value, name:name, detail:size.select.value+' · '+col.select.value}; }));
+  body.appendChild(row); card.appendChild(pic); card.appendChild(body); return card;
+}
+
+function drawCats(){
+  var box=document.getElementById('cats'); box.textContent='';
+  ['All','Shirts','Vellies'].forEach(function(c){
+    var b=el('button','mb-cat'+(c===current?' on':''), c==='All'?'Everything':c); b.type='button';
+    b.onclick=function(){ current=c; drawCats(); drawProducts(); }; box.appendChild(b);
+  });
+}
+function drawProducts(){
+  var box=document.getElementById('products'); box.textContent='';
+  if(current!=='Shirts') VELLIES.forEach(function(v,i){ box.appendChild(vellieCard(v,i)); });
+  if(current!=='Vellies') SHIRTS.forEach(function(s,i){ box.appendChild(shirtCard(s,i)); });
+}
+document.querySelectorAll('[data-jump]').forEach(function(a){ a.addEventListener('click',function(){ current=a.getAttribute('data-jump'); drawCats(); drawProducts(); }); });
+drawCats(); drawProducts(); showCount();
+</script>
+</body>
+</html>
