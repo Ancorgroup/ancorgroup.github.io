@@ -57,7 +57,7 @@
 
 <script>
 // Shirt lines and vellie styles: edit here. Prices, sizes and colours marked [ ] still need confirming.
-var SHIRT_COLOURS = {'Black':'#1F1B18','Khaki':'#B8A07A','Olive':'#5B5E3A'};
+var SHIRT_COLOURS = {'Bright yellow':'#FFE11A','Bright orange':'#FF7A00','Bright green':'#2BD94A'};
 var SHIRTS = [
   'Ek is nie vet nie, ek is net maklik om raak te sien.',
   'Dis nie ’n boep nie, dis ’n braai-tenk.',
@@ -124,14 +124,14 @@ function addButton(getItem){
 
 function shirtCard(line, i){
   var card=el('article','item');
-  var pic=el('div','pic'); var first=Object.keys(SHIRT_COLOURS)[0];
+  var pic=el('div','pic'); var first=Object.keys(SHIRT_COLOURS)[i % 3];
   var tee=teePic(line, SHIRT_COLOURS[first]); pic.appendChild(tee);
   var tag=el('span','pill tag','Shirt'); pic.appendChild(tag);
   var body=el('div','body');
   body.appendChild(el('h3',null,'“'+line+'”'));
   body.appendChild(el('p','sub','MalBoer logo printed at the back of the neck.'));
   var opts=el('div','opts');
-  var size=selectBox('Size',['XL','XXL','XXXL']); var col=selectBox('Colour',Object.keys(SHIRT_COLOURS));
+  var size=selectBox('Size',['XL','XXL','XXXL']); var col=selectBox('Colour',Object.keys(SHIRT_COLOURS)); col.select.value=first;
   col.select.onchange=function(){ tee.setColour(SHIRT_COLOURS[col.select.value]); };
   opts.appendChild(size.label); opts.appendChild(col.label); body.appendChild(opts);
   var row=el('div','row'); row.appendChild(el('span','price','[R PRICE]'));
