@@ -191,7 +191,24 @@ img{max-width:100%}
 .item .pic.photo{height:auto;aspect-ratio:1/1;padding:0;background:#EFE8DC}
 .shirt-photo{position:relative;width:100%;height:100%}
 .shirt-photo>img{width:100%;height:100%;object-fit:cover;display:block}
-.shirt-photo .print{position:absolute;left:30%;right:30%;top:29%;height:27%;display:flex;align-items:center;justify-content:center;text-align:center;font-family:'Alfa Slab One',serif;font-size:clamp(11px,1.5vw,16px);line-height:1.15;color:#1F1B18;mix-blend-mode:multiply;opacity:.92}
+.shirt-photo{container-type:inline-size}
+.shirt-photo .print{position:absolute;left:28%;right:28%;top:24%;height:36%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#1F1B18;line-height:.95;transform:rotate(-2deg);filter:contrast(1.05)}
+.print span{display:block}
+.d-mark{font-family:'Permanent Marker',cursive;font-size:6cqw;line-height:1.05}
+.d-mark.sm{font-size:4.6cqw}.d-mark.lg{font-size:7.6cqw;transform:rotate(-4deg)}
+.d-bungee{font-family:Bungee,sans-serif;font-size:6.2cqw;color:#fff;-webkit-text-stroke:.45cqw #1F1B18;paint-order:stroke fill;text-shadow:.7cqw .7cqw 0 #1F1B18;letter-spacing:.02em;line-height:1.05}
+.d-retro{font-family:Shrikhand,serif;color:#1F1B18;font-size:4.4cqw;line-height:1.05}
+.d-retro.xl{font-size:10cqw;color:#fff;-webkit-text-stroke:.35cqw #1F1B18;paint-order:stroke fill;text-shadow:.6cqw .6cqw 0 #1F1B18,1.2cqw 1.2cqw 0 #C2185B;transform:skewY(-6deg);line-height:.95}
+.d-arc{width:100%;height:auto;overflow:visible}
+.d-arc text{font-family:Rye,serif;font-size:27px;fill:#1F1B18;letter-spacing:2px}
+.d-west{font-family:Rye,serif;color:#1F1B18}
+.d-west.xl{font-size:11cqw;color:#fff;-webkit-text-stroke:.4cqw #1F1B18;paint-order:stroke fill;text-shadow:.8cqw .8cqw 0 #1F1B18}
+.d-west.tiny{font-size:2.8cqw;letter-spacing:.2em;margin-top:1.4cqw}
+.d-swoosh{width:70%;height:2.2cqw;margin:.8cqw 0 1.6cqw;border-bottom:.9cqw solid #1F1B18;border-radius:0 0 50% 50%;transform:rotate(-3deg)}
+.d-dirt{font-family:'Rubik Dirt',sans-serif;color:#1F1B18;letter-spacing:.06em}
+.d-dirt.sm{font-size:6cqw}.d-dirt.xl{font-size:11.5cqw;letter-spacing:.02em;margin-top:.6cqw}
+.d-bubble{font-family:'Lilita One',sans-serif;font-size:6.4cqw;color:#1F1B18}
+.d-bubble.xl{font-size:11cqw;color:#fff;-webkit-text-stroke:.55cqw #1F1B18;paint-order:stroke fill;text-shadow:0 1cqw 0 #1F1B18;line-height:.98;letter-spacing:.02em}
 .shirt-photo .back{position:absolute;right:10px;bottom:10px;margin:0;width:31%;background:#fff;border-radius:10px;padding:3px;box-shadow:0 2px 6px rgba(0,0,0,.18)}
 .shirt-photo .back img{width:100%;display:block;border-radius:7px}
 .shirt-photo .back figcaption{font-size:10px;font-weight:700;text-align:center;padding:2px 0 1px;letter-spacing:.08em;text-transform:uppercase;color:#1F1B18}

@@ -6,8 +6,8 @@
 <meta name="robots" content="noindex">
 <title>MalBoer Clothing · Big sizes, proper fit</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/site.css?v=10">
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Bungee&family=Inter:wght@400;500;600;700&family=Lilita+One&family=Oswald:wght@500;600&family=Permanent+Marker&family=Rubik+Dirt&family=Rye&family=Shrikhand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css?v=11">
 <link rel="icon" href="../assets/malboer-clothing-logo.jpg">
 </head>
 <body class="mb">
@@ -58,13 +58,14 @@
 <script>
 // Shirt lines and vellie styles: edit here. Prices, sizes and colours marked [ ] still need confirming.
 var SHIRT_COLOURS = {'Bright yellow':'yellow','Bright orange':'orange','Bright green':'green'};
+// Each shirt: the saying, plus its print design (font style). Edit the words in both places.
 var SHIRTS = [
-  'Ek is nie vet nie, ek is net maklik om raak te sien.',
-  'Dis nie ’n boep nie, dis ’n braai-tenk.',
-  'Boer maak ’n plan.',
-  'Koffie eers, dan praat ons.',
-  'Stadig oor die klippe.',
-  'Groot hart, groter hemp.'
+  {line:'Ek is nie vet nie, ek is net maklik om raak te sien.', design:'<span class="d-mark sm">Ek is nie vet nie,</span><span class="d-mark sm">ek is net</span><span class="d-bungee">MAKLIK OM</span><span class="d-bungee">RAAK TE SIEN</span>'},
+  {line:'Dis nie \u2019n boep nie, dis \u2019n braai-tenk.', design:'<span class="d-retro sm">Dis nie \u2019n boep nie,</span><span class="d-retro sm">dis \u2019n</span><span class="d-retro xl">Braai-</span><span class="d-retro xl">tenk!</span>'},
+  {line:'Boer maak \u2019n plan.', design:'<svg class="d-arc" viewBox="0 0 200 70" aria-hidden="true"><path id="arcP" d="M10 62 Q100 0 190 62" fill="none"/><text><textPath href="#arcP" startOffset="50%" text-anchor="middle">BOER MAAK</textPath></text></svg><span class="d-west xl">\u2019N PLAN</span><span class="d-west tiny">\u2605 EST. MALBOER \u2605</span>'},
+  {line:'Koffie eers, dan praat ons.', design:'<span class="d-mark lg">Koffie eers,</span><span class="d-swoosh"></span><span class="d-mark">dan praat ons.</span>'},
+  {line:'Stadig oor die klippe.', design:'<span class="d-dirt sm">STADIG</span><span class="d-dirt sm">OOR DIE</span><span class="d-dirt xl">KLIPPE</span>'},
+  {line:'Groot hart, groter hemp.', design:'<span class="d-bubble">Groot hart,</span><span class="d-bubble xl">GROTER</span><span class="d-bubble xl">HEMP</span>'}
 ];
 var VELLIE_COLOURS = {'Bruin (brown)':'brown','Swart (black)':'black'};
 var VELLIES = ['MalBoer suede vellie'];
@@ -80,11 +81,11 @@ function el(tag, cls, text){ var n=document.createElement(tag); if(cls) n.classN
 function svgEl(tag, attrs){ var n=document.createElementNS(NS,tag); for(var k in attrs) n.setAttribute(k,attrs[k]); return n; }
 function isLight(hex){ var n=parseInt(hex.slice(1),16); return ((n>>16)*0.3+((n>>8)&255)*0.59+(n&255)*0.11)>150; }
 
-function teePic(line, colour){
+function teePic(line, colour, design){
   var box=el('div','shirt-photo');
   var img=el('img'); img.alt='Bright '+colour+' MalBoer shirt with the line: '+line; img.src='../assets/mb-shirt-'+colour+'.jpg';
   box.appendChild(img);
-  var t=el('div','print',line); box.appendChild(t);
+  var t=el('div','print'); t.innerHTML=design.replace(/arcP/g,'arcP'+Math.random().toString(36).slice(2,7)); box.appendChild(t);
   var back=el('figure','back');
   var bi=el('img'); bi.alt='Back of the neck with the MalBoer logo'; bi.src='../assets/mb-shirt-'+colour+'-back.jpg';
   back.appendChild(bi); back.appendChild(el('figcaption',null,'Back'));
@@ -116,10 +117,11 @@ function addButton(getItem){
   return add;
 }
 
-function shirtCard(line, i){
+function shirtCard(shirt, i){
+  var line=shirt.line, design=shirt.design;
   var card=el('article','item');
   var pic=el('div','pic photo'); var first=Object.keys(SHIRT_COLOURS)[i % 3];
-  var tee=teePic(line, SHIRT_COLOURS[first]); pic.appendChild(tee);
+  var tee=teePic(line, SHIRT_COLOURS[first], design); pic.appendChild(tee);
   var tag=el('span','pill tag','Shirt'); pic.appendChild(tag);
   var body=el('div','body');
   body.appendChild(el('h3',null,'“'+line+'”'));
@@ -160,7 +162,7 @@ function drawCats(){
 function drawProducts(){
   var box=document.getElementById('products'); box.textContent='';
   if(current!=='Shirts') VELLIES.forEach(function(v,i){ box.appendChild(vellieCard(v,i)); });
-  if(current!=='Vellies') SHIRTS.forEach(function(s,i){ box.appendChild(shirtCard(s,i)); });
+  if(current!=='Vellies') SHIRTS.forEach(function(sh,i){ box.appendChild(shirtCard(sh,i)); });
 }
 document.querySelectorAll('[data-jump]').forEach(function(a){ a.addEventListener('click',function(){ current=a.getAttribute('data-jump'); drawCats(); drawProducts(); }); });
 drawCats(); drawProducts(); showCount();
