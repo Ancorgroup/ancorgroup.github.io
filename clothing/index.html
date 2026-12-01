@@ -6,8 +6,8 @@
 <meta name="robots" content="noindex">
 <title>MalBoer Clothing · Big sizes, proper fit</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Bungee&family=Inter:wght@400;500;600;700&family=Lilita+One&family=Oswald:wght@500;600&family=Permanent+Marker&family=Rubik+Dirt&family=Rye&family=Shrikhand&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/site.css?v=13">
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Bangers&family=Bungee&family=Bungee+Shade&family=Chewy&family=Creepster&family=Inter:wght@400;500;600;700&family=Lilita+One&family=Luckiest+Guy&family=Monoton&family=Oswald:wght@500;600&family=Pacifico&family=Permanent+Marker&family=Rampart+One&family=Rubik+Dirt&family=Rubik+Glitch&family=Rye&family=Sedgwick+Ave+Display&family=Shrikhand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css?v=14">
 <link rel="icon" href="../assets/malboer-clothing-logo.jpg">
 </head>
 <body class="mb">
@@ -70,7 +70,8 @@
       <label class="field" for="d3Text">Your words
         <textarea id="d3Text" maxlength="60" rows="3" placeholder="Jou woorde hier">Lekker groot, lekker gemaak</textarea>
       </label>
-      <label class="field" for="d3Font">Font<select id="d3Font"></select></label>
+      <label class="field" for="d3Font">Font (16 styles)<select id="d3Font"></select></label>
+      <div id="d3FontPreview" class="d3-fontpreview" aria-hidden="true"></div>
       <div class="field"><span>Shirt colour: <b id="d3ColName" style="font-weight:600">Bright yellow</b></span>
         <div class="swatches" role="radiogroup" aria-label="Shirt colour" id="d3Swatches"></div>
       </div>
@@ -202,6 +203,6 @@ document.querySelectorAll('[data-jump]').forEach(function(a){ a.addEventListener
 drawCats(); drawProducts(); showCount();
 </script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
-<script type="module" src="shirt3d.js?v=4"></script>
+<script type="module" src="shirt3d.js?v=9"></script>
 </body>
 </html>
