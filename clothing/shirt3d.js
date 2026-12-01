@@ -29,27 +29,12 @@ const FONTS = {
 };
 
 
-/* ---------- shirt shape ---------- */
-function shirtOutline() {
-  const o = new THREE.Shape();
-  o.moveTo(-0.97, -1.42);
-  o.quadraticCurveTo(0, -1.48, 0.97, -1.42);           // bottom hem
-  o.quadraticCurveTo(1.02, -0.45, 0.98, 0.42);          // right side
-  o.quadraticCurveTo(1.25, 0.2, 1.6, 0.12);             // right sleeve underside
-  o.quadraticCurveTo(1.8, 0.38, 1.95, 0.7);             // right sleeve opening
-  o.quadraticCurveTo(1.35, 1.12, 0.6, 1.22);            // right shoulder
-  o.lineTo(0.36, 1.26);
-  o.quadraticCurveTo(0, 1.16, -0.36, 1.26);             // back neckline
-  o.lineTo(-0.6, 1.22);
-  o.quadraticCurveTo(-1.35, 1.12, -1.95, 0.7);          // left shoulder
-  o.quadraticCurveTo(-1.8, 0.38, -1.6, 0.12);           // left sleeve opening
-  o.quadraticCurveTo(-1.25, 0.2, -0.98, 0.42);          // left sleeve underside
-  o.quadraticCurveTo(-1.02, -0.45, -0.97, -1.42);       // left side
-  return o.getPoints(28);
-}
-const BOX = { x0: -2.05, x1: 2.05, y0: -1.56, y1: 1.36 };
+/* ---------- shirt shape: traced from the MalBoer blank-shirt photo ---------- */
+const OUTLINE = [[0.9856,1.1463],[0.8406,1.2168],[0.7505,1.2717],[0.5232,1.354],[0.4056,1.4089],[0.3664,1.4402],[0.3311,1.448],[0.1705,1.4167],[0.0059,1.4049],[-0.1705,1.4128],[-0.3116,1.4363],[-0.3547,1.4363],[-0.4056,1.401],[-0.4448,1.3893],[-0.5153,1.3501],[-0.7387,1.2639],[-0.8563,1.1972],[-0.9778,1.1424],[-0.9934,1.1267],[-1.0561,1.0326],[-1.0875,0.9621],[-1.1855,0.6799],[-1.2168,0.5545],[-1.2678,0.3978],[-1.2834,0.3703],[-1.307,0.2763],[-1.2168,0.1822],[-1.1855,0.1587],[-1.1032,0.1117],[-1.0405,0.0921],[-0.9543,0.0764],[-0.8563,0.0803],[-0.8249,0.0921],[-0.7897,0.1274],[-0.7779,0.1156],[-0.7818,-0.5036],[-0.7661,-0.7426],[-0.8093,-0.8641],[-0.8406,-0.9856],[-0.8406,-1.1737],[-0.8563,-1.307],[-0.868,-1.3422],[-0.868,-1.3932],[-0.8602,-1.4089],[-0.7936,-1.4324],[-0.6956,-1.448],[0.7975,-1.448],[0.8328,-1.4284],[0.8445,-1.4089],[0.8484,-1.3814],[0.8249,-1.256],[0.821,-1.0287],[0.7779,-0.8093],[0.7505,-0.7505],[0.7661,-0.5624],[0.7622,-0.3272],[0.7701,-0.2449],[0.7701,0.0137],[0.7622,0.1274],[0.774,0.1391],[0.8053,0.1039],[0.8563,0.0843],[0.9621,0.0803],[1.0248,0.0921],[1.111,0.1195],[1.1972,0.1666],[1.2717,0.2253],[1.307,0.2724],[1.2795,0.3664],[1.2639,0.3939],[1.2207,0.5193],[1.1502,0.7701],[1.0797,0.9778],[1.0522,1.0405]];
+function shirtOutline() { return OUTLINE.map(([x, y]) => new THREE.Vector2(x, y)); }
+const BOX = { x0: -1.3226, x1: 1.3226, y0: -1.4598, y1: 1.4637 };
 BOX.w = BOX.x1 - BOX.x0; BOX.h = BOX.y1 - BOX.y0;
-const FRONT_SCOOP = x => 1.2 - 0.2 * Math.max(0, 1 - (x / 0.38) ** 2);   // front neckline (lower than the back)
+const PRINT_Y = 0.374, LOGO_TOP = 1.3;
 
 function inside(poly, x, y) {
   let c = false;
@@ -72,7 +57,7 @@ function nearest(poly, x, y) {
 const smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 
 // The garment's depth comes from "inflating" the outline (a smooth Poisson solve), like a shirt worn on an invisible body.
-const NX = 230, NY = 168;
+const NX = 200, NY = 220;
 let GRID = null;
 function solveGrid(poly) {
   const W = NX + 1, Hh = NY + 1, n = W * Hh, ins = new Uint8Array(n), near = [], h = new Float32Array(n);
@@ -102,14 +87,14 @@ function folds(x, y, side) {
   f += 0.012 * Math.sin(y * 9 + 0.5) * smooth(0.95, 1.6, Math.abs(x));                       // sleeve creases
   return f;
 }
-const depthOf = hn => 0.52 * Math.pow(Math.max(hn, 0), 0.36);
+const depthOf = hn => 0.5 * Math.pow(Math.max(hn, 0), 0.38);
 function hAt(x, y) {   // bilinear sample of the solved height
   const fx = (x - BOX.x0) / BOX.w * NX, fy = (y - BOX.y0) / BOX.h * NY;
   const i = Math.max(0, Math.min(NX - 1, Math.floor(fx))), j = Math.max(0, Math.min(NY - 1, Math.floor(fy)));
   const tx = fx - i, ty = fy - j, W = GRID.W, H = GRID.h;
   return (H[j * W + i] * (1 - tx) + H[j * W + i + 1] * tx) * (1 - ty) + (H[(j + 1) * W + i] * (1 - tx) + H[(j + 1) * W + i + 1] * tx) * ty;
 }
-function surfaceZ(x, y, side) { const hn = hAt(x, y); return depthOf(hn) + folds(x, y, side) * smooth(0, 0.08, hn); }
+function surfaceZ(x, y, side) { const hn = hAt(x, y); return depthOf(hn) + 0.35 * folds(x, y, side) * smooth(0, 0.08, hn); }
 
 function buildPanel(poly, side) {      // side: +1 front, -1 back
   const pos = [], uv = [], col = [], idx = [], W = GRID.W;
@@ -122,11 +107,10 @@ function buildPanel(poly, side) {      // side: +1 front, -1 back
     const edge = !GRID.ins[k] || GRID.near[k].d < 0.75 * BOX.w / NX;   // snap edge points onto the outline for a smooth silhouette
     const hn = edge ? 0 : GRID.h[k];
     if (edge) { x = GRID.near[k].qx; y = GRID.near[k].qy; }
-    const z = side * (depthOf(hn) + folds(x, y, ph) * smooth(0, 0.08, hn));
+    const z = side * (depthOf(hn) + 0.35 * folds(x, y, ph) * smooth(0, 0.08, hn));
     pos.push(x, y, z);
     uv.push(side > 0 ? (x - BOX.x0) / BOX.w : (BOX.x1 - x) / BOX.w, (y - BOX.y0) / BOX.h);
-    let ao = 0.74 + 0.26 * smooth(0, 0.12, hn);
-    [-1, 1].forEach(s => { const r2 = (x - s * 0.98) ** 2 + (y - 0.42) ** 2; ao *= 1 - 0.16 * Math.exp(-r2 / 0.02); });
+    const ao = 0.86 + 0.14 * smooth(0, 0.12, hn);
     col.push(ao, ao, ao);
     return (map[k] = pos.length / 3 - 1);
   };
@@ -188,15 +172,15 @@ async function init() {
   const pmrem = new THREE.PMREMGenerator(renderer);
   scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
   const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 100);
-  camera.position.set(0, 0.35, 8.6);
-  const key = new THREE.DirectionalLight(0xffffff, 1.5); key.position.set(2.5, 4, 6); scene.add(key);
+  camera.position.set(0, 0.2, 7.0);
+  const key = new THREE.DirectionalLight(0xffffff, 1.1); key.position.set(2.5, 4, 6); scene.add(key);
   const fillL = new THREE.DirectionalLight(0xffffff, 0.5); fillL.position.set(-5, 1, 3); scene.add(fillL);
   const rim = new THREE.DirectionalLight(0xffffff, 1.0); rim.position.set(-3, 3, -6); scene.add(rim);
   const backL = new THREE.DirectionalLight(0xffffff, 0.8); backL.position.set(3, 2, -5); scene.add(backL);
-  scene.add(new THREE.AmbientLight(0xffffff, 0.45));
+  scene.add(new THREE.AmbientLight(0xffffff, 0.8));
 
   const controls = new OrbitControls(camera, renderer.domElement);
-  controls.enablePan = false; controls.enableZoom = true; controls.minDistance = 6; controls.maxDistance = 11;
+  controls.enablePan = false; controls.enableZoom = true; controls.minDistance = 5; controls.maxDistance = 10;
   controls.enableDamping = true; controls.dampingFactor = 0.08;
   controls.minPolarAngle = Math.PI * 0.32; controls.maxPolarAngle = Math.PI * 0.62;
   controls.autoRotate = true; controls.autoRotateSpeed = 2.0; controls.target.set(0, 0, 0);
@@ -213,28 +197,16 @@ async function init() {
   const mat = map => new THREE.MeshPhysicalMaterial({
     map, vertexColors: true, roughness: 0.92, metalness: 0,
     sheen: 1, sheenRoughness: 0.75, sheenColor: new THREE.Color(0xffffff).multiplyScalar(0.14),
-    bumpMap: knit, bumpScale: 0.3, envMapIntensity: 0.4, side: THREE.DoubleSide
+    bumpMap: knit, bumpScale: 0.15, envMapIntensity: 0.3, side: THREE.DoubleSide
   });
   const shirt = new THREE.Group(); scene.add(shirt);
   shirt.add(new THREE.Mesh(buildPanel(poly, 1), mat(frontT)));
   shirt.add(new THREE.Mesh(buildPanel(poly, -1), mat(backT)));
 
-  // collar ribbing along the front scoop and the back neckline, sitting on the fabric
-  const ribMat = new THREE.MeshPhysicalMaterial({ color: COLOURS[0][1], roughness: 0.95, sheen: 1, sheenRoughness: 0.6, bumpMap: knit, bumpScale: 0.5 });
-  const zAt = (x, y, side) => side * surfaceZ(x, y, side > 0 ? 0 : 1.7);
-  const collarTube = side => {
-    const pts = [];
-    for (let k = 0; k <= 40; k++) {
-      const x = -0.4 + 0.8 * k / 40, y = side > 0 ? FRONT_SCOOP(x) - 0.03 : 1.17 + 0.09 * (x / 0.4) ** 2 - 0.035;
-      pts.push(new THREE.Vector3(x, y, zAt(x, y, side) + side * 0.02));
-    }
-    return new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 80, 0.045, 12, false), ribMat);
-  };
-  shirt.add(collarTube(1)); shirt.add(collarTube(-1));
   shirt.position.y = -0.02;
 
-  const logoImg = new Image(); logoImg.src = '../assets/malboer-logo-ink.png';
-  await logoImg.decode().catch(() => {});
+  const loadImg = src => { const i = new Image(); i.src = src; return i.decode().then(() => i).catch(() => i); };
+  const [logoImg, shadeF, shadeB] = await Promise.all([loadImg('../assets/malboer-logo-ink.png'), loadImg('../assets/mb-tee-front.png'), loadImg('../assets/mb-tee-back.png')]);
 
   // ----- print -----
   const printCanvas = document.createElement('canvas'); printCanvas.width = printCanvas.height = 1024;
@@ -287,28 +259,28 @@ async function init() {
   const toPx = (x, y) => [(x - BOX.x0) / BOX.w * CW, (BOX.y1 - y) / BOX.h * CH];
   function paint() {
     const base = state.colour[1];
+    const shadeOver = (c, img) => { if (img && img.naturalWidth) { c.globalCompositeOperation = 'multiply'; c.drawImage(img, 0, 0, CW, CH); c.globalCompositeOperation = 'source-over'; } };
     let c = frontC.getContext('2d');
     c.fillStyle = base; c.fillRect(0, 0, CW, CH);
-    // inside of the back neck seen through the front scoop
-    const inner = '#' + new THREE.Color(base).multiplyScalar(0.55).getHexString();
-    c.fillStyle = inner; c.beginPath();
-    for (let k = 0; k <= 40; k++) { const x = -0.42 + 0.84 * k / 40; const [px, py] = toPx(x, FRONT_SCOOP(x)); k ? c.lineTo(px, py) : c.moveTo(px, py); }
-    c.lineTo(...toPx(0.42, 1.4)); c.lineTo(...toPx(-0.42, 1.4)); c.closePath(); c.fill();
-    const [px, py] = toPx(-0.72, 0.85), side = (1.44 / BOX.w) * CW;
-    c.globalAlpha = 0.96; c.drawImage(printCanvas, px, py, side, side); c.globalAlpha = 1;
+    const side = (1.3 / BOX.w) * CW, [px, py] = toPx(-0.65, PRINT_Y + 0.65);
+    c.globalAlpha = 0.97; c.drawImage(printCanvas, px, py, side, side); c.globalAlpha = 1;
+    shadeOver(c, shadeF);
     frontT.needsUpdate = true;
     c = backC.getContext('2d');
     c.fillStyle = base; c.fillRect(0, 0, CW, CH);
+    // back collar rib
+    c.strokeStyle = 'rgba(0,0,0,.16)'; c.lineWidth = CW * 0.006;
+    [0, 0.045].forEach(off => { c.beginPath(); for (let k = 0; k <= 40; k++) { const x = -0.37 + 0.74 * k / 40, y = 1.425 - off - 0.035 * (1 - (x / 0.37) ** 2); const [qx, qy] = toPx(-x, y); k ? c.lineTo(qx, qy) : c.moveTo(qx, qy); } c.stroke(); });
     if (logoImg.naturalWidth) {
       const lw = (0.3 / BOX.w) * CW, lh = lw * logoImg.naturalHeight / logoImg.naturalWidth;
-      const [lx, ly] = toPx(0, 1.06);
+      const [lx, ly] = toPx(0, LOGO_TOP);
       const t = document.createElement('canvas'); t.width = logoImg.naturalWidth; t.height = logoImg.naturalHeight;
       const tc = t.getContext('2d'); tc.drawImage(logoImg, 0, 0);
       tc.globalCompositeOperation = 'source-in'; tc.fillStyle = inkFor(base); tc.fillRect(0, 0, t.width, t.height);
       c.globalAlpha = 0.92; c.drawImage(t, CW - lx - lw / 2, ly, lw, lh); c.globalAlpha = 1;
     }
+    shadeOver(c, shadeB);
     backT.needsUpdate = true;
-    ribMat.color.set(base).multiplyScalar(0.88);
   }
   const refresh = () => { drawPrint(); paint(); };
 
