@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>AnCor Foods · Checkout</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:ital,wght@1,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="foods">
+<div class="preview-bar">Design preview: no real payments are taken</div>
+
+<header class="foods-head"><div class="wrap">
+  <a class="foods-logo" href="./">
+    <img src="../assets/ancor-foods-logo.jpg" alt="AnCor Foods">
+    <span class="wordmark">An<span class="r">Cor</span> <span class="f">FOODS</span></span>
+  </a>
+  <a href="./" style="color:#F6F4EF;font-size:14px">← Continue shopping</a>
+</div></header>
+
+<main class="wrap checkout">
+  <div class="main">
+    <h1 style="margin:0;font-size:34px">Checkout</h1>
+
+    <section class="card">
+      <h2>1. Delivery details</h2>
+      <div class="fields">
+        <label class="field">Full name<input type="text" autocomplete="name"></label>
+        <label class="field">Phone number<input type="tel" autocomplete="tel"></label>
+        <label class="field">Email<input type="email" autocomplete="email"></label>
+        <label class="field">Suburb<input type="text"></label>
+      </div>
+      <label class="field">Street address<input type="text" autocomplete="street-address"></label>
+    </section>
+
+    <section class="card" aria-label="Payment method">
+      <h2>2. How would you like to pay?</h2>
+      <button type="button" class="pay on" data-pay="card" data-cta="Pay now">
+        <span class="dot"></span>
+        <span><strong>Card payment (Yoco / PayFast)</strong><span class="d">Pay securely online with Visa, Mastercard, Apple Pay or Google Pay.</span></span>
+      </button>
+      <button type="button" class="pay" data-pay="eft" data-cta="Place order &amp; get bank details">
+        <span class="dot"></span>
+        <span><strong>EFT / bank transfer</strong><span class="d">We send you our bank details. Your order is packed once payment reflects.</span></span>
+      </button>
+      <button type="button" class="pay" data-pay="cod" data-cta="Place order">
+        <span class="dot"></span>
+        <span><strong>Pay on delivery</strong><span class="d">Pay the driver by card or cash when your order arrives.</span></span>
+      </button>
+    </section>
+  </div>
+
+  <aside class="card summary">
+    <h2>Your order</h2>
+    <div class="line"><span>Beef rump steak × 1 kg</span><span>[R PRICE]</span></div>
+    <div class="line"><span>Chicken drumsticks × 2 kg</span><span>[R PRICE]</span></div>
+    <div class="line"><span>Boerewors × 1 kg</span><span>[R PRICE]</span></div>
+    <div class="rule"></div>
+    <div class="line muted"><span>Delivery</span><span>[R FEE]</span></div>
+    <div class="line total"><span>Total</span><span>[R TOTAL]</span></div>
+    <button type="button" id="cta" class="btn btn-red" style="min-height:52px;margin-top:6px">Pay now</button>
+    <p class="small">Frozen items are delivered in cooler boxes. Orders placed before [CUT-OFF TIME] are delivered [DELIVERY DAY].</p>
+  </aside>
+</main>
+
+<script>
+var options = document.querySelectorAll('.pay');
+options.forEach(function (b) {
+  b.addEventListener('click', function () {
+    options.forEach(function (o) { o.classList.remove('on'); });
+    b.classList.add('on');
+    document.getElementById('cta').textContent = b.getAttribute('data-cta');
+  });
+});
+document.getElementById('cta').addEventListener('click', function () {
+  this.textContent = 'Preview only: no order placed';
+});
+</script>
+</body>
+</html>

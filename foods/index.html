@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>AnCor Foods · Frozen and fresh meat</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:ital,wght@1,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="foods">
+<div class="preview-bar">Design preview: not a live shop yet</div>
+
+<div class="foods-strip"><div class="wrap">
+  <a href="../">← All [GROUP NAME] stores</a>
+  <span>Delivery to [YOUR AREAS] · Card or EFT</span>
+</div></div>
+
+<header class="foods-head"><div class="wrap">
+  <a class="foods-logo" href="./">
+    <img src="../assets/ancor-foods-logo.jpg" alt="AnCor Foods">
+    <span class="wordmark">An<span class="r">Cor</span> <span class="f">FOODS</span></span>
+  </a>
+  <div class="head-tools">
+    <label class="search">
+      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#55585F" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Search meat…" aria-label="Search products">
+    </label>
+    <a class="btn btn-red" href="checkout.html" style="min-height:46px;padding:0 18px">
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 12.4a2 2 0 0 0 2 1.6h8.6a2 2 0 0 0 2-1.6L22 7H6"/></svg>
+      Cart (<span id="count">0</span>)
+    </a>
+  </div>
+</div></header>
+
+<section class="foods-hero"><div class="wrap">
+  <div class="text">
+    <p class="eyebrow" style="color:#FFB3BA">Frozen and fresh meat products</p>
+    <h1>Quality cuts, straight to your door.</h1>
+    <p style="margin:0;font-size:18px;color:#D6DCF2">Order online, pay by card or EFT, and we'll deliver.</p>
+    <a class="btn btn-red" href="#shop" style="align-self:flex-start;margin-top:6px">Start shopping</a>
+  </div>
+  <div class="special">
+    <strong style="font-size:18px">This week's special</strong>
+    <span style="color:#D6DCF2">[SPECIAL PRODUCT] — [SPECIAL PRICE]</span>
+    <span style="font-size:13px;color:#AEB8DE">While stocks last.</span>
+  </div>
+</div></section>
+
+<main id="shop" class="wrap" style="padding-top:48px">
+  <nav class="cats" aria-label="Categories" id="cats"></nav>
+  <div class="grid products" id="products"></div>
+</main>
+
+<footer class="foods-foot"><div class="wrap">
+  <span>AnCor Foods · part of [GROUP NAME]</span>
+  <span>Card payments by Yoco / PayFast · EFT accepted</span>
+</div></footer>
+
+<script>
+// Product list: edit names, categories and sizes here. Prices are placeholders until confirmed.
+var PRODUCTS = [
+  {name:'Beef rump steak', cat:'Beef', type:'Fresh', size:'Per kg', price:'[R PRICE]'},
+  {name:'Beef mince', cat:'Beef', type:'Fresh', size:'1 kg pack', price:'[R PRICE]'},
+  {name:'Chicken drumsticks', cat:'Chicken', type:'Frozen', size:'2 kg bag', price:'[R PRICE]'},
+  {name:'Whole chicken', cat:'Chicken', type:'Frozen', size:'Approx. 1.5 kg', price:'[R PRICE]'},
+  {name:'Pork chops', cat:'Pork', type:'Fresh', size:'Per kg', price:'[R PRICE]'},
+  {name:'Lamb chops', cat:'Lamb', type:'Fresh', size:'Per kg', price:'[R PRICE]'},
+  {name:'Traditional boerewors', cat:'Boerewors', type:'Fresh', size:'Per kg', price:'[R PRICE]'},
+  {name:'Chicken wings', cat:'Chicken', type:'Frozen', size:'2 kg bag', price:'[R PRICE]'}
+];
+var CATS = ['All','Beef','Chicken','Pork','Lamb','Boerewors'];
+var current = 'All';
+var count = 0;
+try { count = parseInt(sessionStorage.getItem('ancorCart') || '0', 10) || 0; } catch (e) {}
+document.getElementById('count').textContent = count;
+
+function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
+
+function drawCats() {
+  var box = document.getElementById('cats'); box.textContent = '';
+  CATS.forEach(function (c) {
+    var b = el('button', 'cat' + (c === current ? ' on' : ''), c);
+    b.type = 'button';
+    b.onclick = function () { current = c; drawCats(); drawProducts(); };
+    box.appendChild(b);
+  });
+}
+
+function drawProducts() {
+  var q = document.getElementById('q').value.trim().toLowerCase();
+  var box = document.getElementById('products'); box.textContent = '';
+  PRODUCTS.filter(function (p) {
+    return (current === 'All' || p.cat === current) && (!q || p.name.toLowerCase().indexOf(q) > -1);
+  }).forEach(function (p) {
+    var card = el('article', 'product');
+    var ph = el('div', 'ph', '[Product photo]');
+    ph.appendChild(el('span', 'tag ' + p.type.toLowerCase(), p.type));
+    var body = el('div', 'body');
+    body.appendChild(el('h3', null, p.name));
+    body.appendChild(el('span', 'size', p.size));
+    var row = el('div', 'row');
+    row.appendChild(el('span', 'price', p.price));
+    var add = el('button', 'btn btn-navy', 'Add to cart'); add.type = 'button';
+    add.onclick = function () {
+      count++; document.getElementById('count').textContent = count;
+      try { sessionStorage.setItem('ancorCart', count); } catch (e) {}
+      add.textContent = 'Added ✓'; setTimeout(function () { add.textContent = 'Add to cart'; }, 1200);
+    };
+    row.appendChild(add);
+    body.appendChild(row);
+    card.appendChild(ph); card.appendChild(body);
+    box.appendChild(card);
+  });
+}
+
+document.getElementById('q').addEventListener('input', drawProducts);
+drawCats(); drawProducts();
+</script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+/* Shared styles for the group website and its stores */
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,sans-serif;line-height:1.5}
+img{max-width:100%}
+.wrap{max-width:1200px;margin:0 auto;padding-left:24px;padding-right:24px}
+.preview-bar{background:#E8A33D;color:#16181D;font-size:13px;font-weight:600;text-align:center;padding:6px 12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 26px;border-radius:10px;font-weight:600;font-size:16px;text-decoration:none;border:0;cursor:pointer;font-family:inherit}
+.pill{display:inline-block;font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px}
+.grid{display:grid;gap:24px}
+
+/* ---------- Group hub ---------- */
+.hub{background:#F6F4EF;color:#16181D}
+.hub h1,.hub h2,.hub h3{font-family:'Space Grotesk',sans-serif}
+.hub-top{background:#16181D;color:#F6F4EF}
+.hub-nav{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding-top:20px;padding-bottom:20px}
+.hub-brand{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:24px;letter-spacing:.04em}
+.hub-nav nav{display:flex;flex-wrap:wrap;gap:24px}
+.hub-nav nav a{color:#F6F4EF;text-decoration:none;font-weight:500}
+.hub-hero{padding-top:64px;padding-bottom:96px;display:flex;flex-direction:column;gap:22px}
+.eyebrow{margin:0;font-size:14px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.hub-hero h1{margin:0;font-size:clamp(38px,6vw,64px);line-height:1.05;max-width:820px}
+.hub-hero p.lead{margin:0;font-size:19px;max-width:620px;color:#C9C6BE}
+.btn-red{background:#C8102E;color:#fff}
+.btn-outline{border:1.5px solid #F6F4EF;color:#F6F4EF;background:transparent}
+.section{padding-top:72px;padding-bottom:40px}
+.section h2{margin:0 0 6px;font-size:40px}
+.muted{color:#55585F}
+.stores{grid-template-columns:repeat(auto-fit,minmax(280px,1fr));margin-top:28px}
+.store-card{background:#fff;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 3px rgba(0,0,0,.08);color:#16181D;text-decoration:none}
+.store-card .img{height:220px;display:flex;align-items:center;justify-content:center;background:#E7E3DA}
+.store-card .img.dark{background:#0B0B0D}
+.store-card .img img{height:200px;width:auto}
+.store-card .body{padding:24px;display:flex;flex-direction:column;gap:10px}
+.store-card h3{margin:0;font-size:24px}
+.store-card p{margin:0;font-size:15px;color:#55585F}
+.open{background:#E3F3E6;color:#1D6B32;align-self:flex-start}
+.soon{background:#F1ECE1;color:#6E5A2E;align-self:flex-start}
+.perks{grid-template-columns:repeat(auto-fit,minmax(240px,1fr));padding-bottom:72px}
+.perk{padding:24px;border-top:3px solid #16181D}
+.perk h3{margin:0 0 6px;font-size:18px;font-family:Inter,sans-serif}
+.perk p{margin:0;color:#55585F}
+.about{background:#EDE9E0}
+.about .wrap{display:flex;flex-wrap:wrap;gap:40px;align-items:center;padding-top:64px;padding-bottom:64px}
+.about .text{flex:1 1 420px}
+.contact{flex:1 1 300px;background:#fff;border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:8px}
+.foot{background:#16181D;color:#C9C6BE;font-size:14px}
+.foot .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;padding-top:28px;padding-bottom:28px}
+
+/* ---------- AnCor Foods store ---------- */
+.foods{background:#F7F5F0;color:#141A33}
+.foods-strip{background:#16181D;color:#C9C6BE;font-size:13px}
+.foods-strip .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;padding-top:8px;padding-bottom:8px}
+.foods-strip a{color:#F6F4EF;text-decoration:none}
+.foods-head{background:#0B0B0D;border-bottom:4px solid #C8102E}
+.foods-head .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding-top:10px;padding-bottom:10px}
+.foods-logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.foods-logo img{height:68px;width:auto}
+.wordmark{font-family:Archivo,sans-serif;font-style:italic;font-weight:800;font-size:24px;color:#fff}
+.wordmark .r{color:#E2333F}
+.wordmark .f{font-size:14px;letter-spacing:.2em;color:#9FB0E8}
+.head-tools{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.search{display:flex;align-items:center;background:#fff;border-radius:10px;padding:0 12px;height:46px;gap:8px}
+.search input{border:0;outline:0;font-size:15px;width:170px;font-family:inherit}
+.foods-hero{background:#1B2A6B;color:#fff}
+.foods-hero .wrap{display:flex;flex-wrap:wrap;gap:32px;align-items:center;justify-content:space-between;padding-top:56px;padding-bottom:56px}
+.foods-hero .text{flex:1 1 440px;display:flex;flex-direction:column;gap:16px}
+.foods-hero h1{margin:0;font-family:Archivo,sans-serif;font-style:italic;font-weight:800;font-size:clamp(36px,5vw,56px);line-height:1.05}
+.special{flex:0 1 340px;background:rgba(255,255,255,.08);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:10px}
+.cats{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
+.cat{height:44px;padding:0 20px;border-radius:999px;font-family:inherit;font-size:15px;font-weight:600;cursor:pointer;background:#fff;color:#1B2A6B;border:1.5px solid #C9CEE0}
+.cat.on{background:#C8102E;color:#fff;border-color:#C8102E}
+.products{grid-template-columns:repeat(auto-fill,minmax(240px,1fr));padding-bottom:72px}
+.product{background:#fff;border-radius:14px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 3px rgba(20,26,51,.1)}
+.product .ph{height:170px;background:#EFE9E1;display:flex;align-items:center;justify-content:center;color:#8A7F72;font-size:14px;position:relative}
+.tag{position:absolute;top:12px;left:12px;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px}
+.tag.fresh{background:#FFE1E4;color:#A00D24}
+.tag.frozen{background:#DCE6FF;color:#1B2A6B}
+.product .body{padding:18px;display:flex;flex-direction:column;gap:4px;flex:1}
+.product h3{margin:0;font-size:17px}
+.product .size{font-size:14px;color:#5B6078}
+.product .row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:12px}
+.price{font-weight:700;font-size:18px;color:#1B2A6B}
+.btn-navy{background:#1B2A6B;color:#fff;min-height:44px;padding:0 16px;font-size:14px}
+.foods-foot{background:#0B0B0D;color:#B9BCC8;font-size:14px}
+.foods-foot .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;padding-top:28px;padding-bottom:28px}
+
+/* ---------- Checkout ---------- */
+.checkout{display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start;padding-top:40px;padding-bottom:72px}
+.checkout .main{flex:999 1 520px;min-width:0;display:flex;flex-direction:column;gap:24px}
+.card{background:#fff;border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:14px}
+.card h2{margin:0;font-size:19px}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.field{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600}
+.field input{height:46px;border:1.5px solid #C9CEE0;border-radius:8px;padding:0 12px;font-size:15px;font-family:inherit}
+.pay{display:flex;gap:14px;align-items:flex-start;width:100%;padding:16px;border-radius:10px;cursor:pointer;font-family:inherit;background:#fff;border:2px solid #DADDE8;text-align:left}
+.pay.on{background:#F2F4FB;border-color:#1B2A6B}
+.pay .dot{flex:0 0 auto;width:14px;height:14px;margin-top:4px;border-radius:50%;border:2px solid #1B2A6B;background:#fff}
+.pay.on .dot{background:#1B2A6B}
+.pay strong{display:block;font-size:16px;color:#141A33}
+.pay span.d{font-size:14px;color:#5B6078}
+.summary{flex:1 1 300px}
+.line{display:flex;justify-content:space-between;gap:12px;font-size:15px}
+.total{font-size:20px;font-weight:700}
+.rule{height:1px;background:#E4E6EE}
+.small{font-size:13px;color:#5B6078;margin:0}
