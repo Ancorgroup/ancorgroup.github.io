@@ -7,7 +7,7 @@
 <title>MalBoer Clothing · Big sizes, proper fit</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/site.css?v=9">
+<link rel="stylesheet" href="../assets/site.css?v=10">
 <link rel="icon" href="../assets/malboer-clothing-logo.jpg">
 </head>
 <body class="mb">
@@ -57,7 +57,7 @@
 
 <script>
 // Shirt lines and vellie styles: edit here. Prices, sizes and colours marked [ ] still need confirming.
-var SHIRT_COLOURS = {'Bright yellow':'#FFE11A','Bright orange':'#FF7A00','Bright green':'#2BD94A'};
+var SHIRT_COLOURS = {'Bright yellow':'yellow','Bright orange':'orange','Bright green':'green'};
 var SHIRTS = [
   'Ek is nie vet nie, ek is net maklik om raak te sien.',
   'Dis nie ’n boep nie, dis ’n braai-tenk.',
@@ -66,8 +66,8 @@ var SHIRTS = [
   'Stadig oor die klippe.',
   'Groot hart, groter hemp.'
 ];
-var VELLIE_COLOURS = {'Bruin (brown)':'#7A4A2A','Swart (black)':'#2A2420'};
-var VELLIES = ['Classic vellie','Vellie with crepe sole'];
+var VELLIE_COLOURS = {'Bruin (brown)':'brown','Swart (black)':'black'};
+var VELLIES = ['MalBoer suede vellie'];
 var VELLIE_SIZES = ['UK 11','UK 12','UK 13','UK 14','UK 15'];
 var KEY = 'mbCart';
 var current = 'All';
@@ -81,29 +81,23 @@ function svgEl(tag, attrs){ var n=document.createElementNS(NS,tag); for(var k in
 function isLight(hex){ var n=parseInt(hex.slice(1),16); return ((n>>16)*0.3+((n>>8)&255)*0.59+(n&255)*0.11)>150; }
 
 function teePic(line, colour){
-  var box=el('div','tee');
-  var s=svgEl('svg',{viewBox:'0 0 200 200',width:'200',height:'200','aria-hidden':'true'});
-  var body=svgEl('path',{d:'M70 22 L40 34 L10 70 L36 88 L50 74 L50 186 L150 186 L150 74 L164 88 L190 70 L160 34 L130 22 C122 36 78 36 70 22 Z',fill:colour,stroke:'#1F1B18','stroke-width':'2','stroke-linejoin':'round'});
-  s.appendChild(body);
-  box.appendChild(s);
-  var t=el('div','line',line); t.style.color=isLight(colour)?'#1F1B18':'#F4EFE6';
-  box.appendChild(t);
-  box.setColour=function(c){ body.setAttribute('fill',c); t.style.color=isLight(c)?'#1F1B18':'#F4EFE6'; };
+  var box=el('div','shirt-photo');
+  var img=el('img'); img.alt='Bright '+colour+' MalBoer shirt with the line: '+line; img.src='../assets/mb-shirt-'+colour+'.jpg';
+  box.appendChild(img);
+  var t=el('div','print',line); box.appendChild(t);
+  var back=el('figure','back');
+  var bi=el('img'); bi.alt='Back of the neck with the MalBoer logo'; bi.src='../assets/mb-shirt-'+colour+'-back.jpg';
+  back.appendChild(bi); back.appendChild(el('figcaption',null,'Back'));
+  box.appendChild(back);
+  box.setColour=function(c){ img.src='../assets/mb-shirt-'+c+'.jpg'; bi.src='../assets/mb-shirt-'+c+'-back.jpg'; img.alt='Bright '+c+' MalBoer shirt with the line: '+line; };
   return box;
 }
 
 function velliePic(colour){
-  var s=svgEl('svg',{viewBox:'0 0 240 160',width:'240',height:'160','aria-hidden':'true'});
-  var upper=svgEl('path',{d:'M38 112 L44 46 C46 36 54 32 64 32 L100 32 C110 32 114 40 116 50 L122 78 C150 80 186 86 206 100 C214 106 214 114 206 116 L38 116 Z',fill:colour,stroke:'#1F1B18','stroke-width':'2','stroke-linejoin':'round'});
-  var sole=svgEl('path',{d:'M32 116 L212 116 C214 124 210 130 200 130 L36 130 C30 130 28 124 32 116 Z',fill:'#D9C9A8',stroke:'#1F1B18','stroke-width':'2'});
-  var lace=svgEl('path',{d:'M104 50 L128 64 M108 60 L132 72',stroke:'#1F1B18','stroke-width':'2','stroke-linecap':'round',fill:'none'});
-  var stitch=svgEl('path',{d:'M46 104 L200 104',stroke:'rgba(255,255,255,.35)','stroke-width':'1.5','stroke-dasharray':'4 4',fill:'none'});
-  var mark=svgEl('circle',{cx:'70',cy:'80',r:'15',fill:'none',stroke:'rgba(0,0,0,.45)','stroke-width':'2.5'});
-  var mark2=svgEl('circle',{cx:'70',cy:'80',r:'15',fill:'none',stroke:'rgba(255,255,255,.25)','stroke-width':'1',transform:'translate(1 1)'});
-  var mbTxt=svgEl('text',{x:'70',y:'85',fill:'rgba(0,0,0,.5)','font-family':'Alfa Slab One, serif','font-size':'12','text-anchor':'middle'}); mbTxt.textContent='MB';
-  [upper,sole,lace,stitch,mark,mark2,mbTxt].forEach(function(n){ s.appendChild(n); });
-  s.setColour=function(c){ upper.setAttribute('fill',c); };
-  return s;
+  var img=el('img','vellie-photo'); img.src='../assets/mb-vellie-'+colour+'.jpg';
+  img.alt='MalBoer vellie in '+colour+' suede with the MalBoer logo pressed into the side';
+  img.setColour=function(c){ img.src='../assets/mb-vellie-'+c+'.jpg'; img.alt='MalBoer vellie in '+c+' suede with the MalBoer logo pressed into the side'; };
+  return img;
 }
 
 function selectBox(labelText, options){
@@ -124,7 +118,7 @@ function addButton(getItem){
 
 function shirtCard(line, i){
   var card=el('article','item');
-  var pic=el('div','pic'); var first=Object.keys(SHIRT_COLOURS)[i % 3];
+  var pic=el('div','pic photo'); var first=Object.keys(SHIRT_COLOURS)[i % 3];
   var tee=teePic(line, SHIRT_COLOURS[first]); pic.appendChild(tee);
   var tag=el('span','pill tag','Shirt'); pic.appendChild(tag);
   var body=el('div','body');
@@ -141,12 +135,12 @@ function shirtCard(line, i){
 
 function vellieCard(name, i){
   var card=el('article','item');
-  var pic=el('div','pic'); var first=Object.keys(VELLIE_COLOURS)[0];
+  var pic=el('div','pic photo'); var first=Object.keys(VELLIE_COLOURS)[0];
   var v=velliePic(VELLIE_COLOURS[first]); pic.appendChild(v);
   pic.appendChild(el('span','pill tag','Vellies'));
   var body=el('div','body');
   body.appendChild(el('h3',null,name));
-  body.appendChild(el('p','sub','Leather vellies with the MalBoer logo pressed into the side. Made for big feet.'));
+  body.appendChild(el('p','sub','Suede vellies on a crepe sole, with the MalBoer logo pressed into the side by the heel. Made for big feet.'));
   var opts=el('div','opts');
   var size=selectBox('Size',VELLIE_SIZES); var col=selectBox('Colour',Object.keys(VELLIE_COLOURS));
   col.select.onchange=function(){ v.setColour(VELLIE_COLOURS[col.select.value]); };

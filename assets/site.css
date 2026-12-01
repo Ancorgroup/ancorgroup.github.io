@@ -188,3 +188,11 @@ img{max-width:100%}
 .mb .pay .dot{border-color:#1F1B18}
 .mb .pay.on .dot{background:#1F1B18}
 .mb .field input{border-color:#D6CBB8}
+.item .pic.photo{height:auto;aspect-ratio:1/1;padding:0;background:#EFE8DC}
+.shirt-photo{position:relative;width:100%;height:100%}
+.shirt-photo>img{width:100%;height:100%;object-fit:cover;display:block}
+.shirt-photo .print{position:absolute;left:30%;right:30%;top:29%;height:27%;display:flex;align-items:center;justify-content:center;text-align:center;font-family:'Alfa Slab One',serif;font-size:clamp(11px,1.5vw,16px);line-height:1.15;color:#1F1B18;mix-blend-mode:multiply;opacity:.92}
+.shirt-photo .back{position:absolute;right:10px;bottom:10px;margin:0;width:31%;background:#fff;border-radius:10px;padding:3px;box-shadow:0 2px 6px rgba(0,0,0,.18)}
+.shirt-photo .back img{width:100%;display:block;border-radius:7px}
+.shirt-photo .back figcaption{font-size:10px;font-weight:700;text-align:center;padding:2px 0 1px;letter-spacing:.08em;text-transform:uppercase;color:#1F1B18}
+.vellie-photo{width:100%;height:100%;object-fit:cover;display:block}
